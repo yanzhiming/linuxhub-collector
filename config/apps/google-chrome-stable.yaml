@@ -1,0 +1,39 @@
+schema_version: 1
+id: google-chrome-stable
+name: Google Chrome
+name_en: Google Chrome
+website: https://www.google.com/chrome/
+category: browser
+developer:
+  name: Google LLC
+  url: https://www.google.com/
+license:
+  type: proprietary
+  spdx: LicenseRef-Google-Chrome
+  url: https://www.google.com/chrome/terms/
+# Chrome is only available from Google's own APT repository, never mirrored.
+distribution: external_repo
+formats:
+  - deb
+architectures:
+  - x86_64
+check_interval: 6h
+version_scheme: auto
+allow_domains:
+  - dl.google.com
+sources:
+  - name: google-apt
+    kind: apt_repo
+    base_url: https://dl.google.com/linux/chrome/deb
+    dist: stable
+    components:
+      - main
+    package: google-chrome-stable
+    match:
+      formats:
+        - deb
+      architectures:
+        - x86_64
+release:
+  review_domain_change: false
+maintainer: linuxhub-maintainers

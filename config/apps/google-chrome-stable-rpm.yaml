@@ -1,0 +1,36 @@
+schema_version: 1
+id: google-chrome-stable-rpm
+name: Google Chrome (RPM)
+name_en: Google Chrome RPM
+website: https://www.google.com/chrome/
+category: browser
+developer:
+  name: Google LLC
+  url: https://www.google.com/
+license:
+  type: proprietary
+  spdx: LicenseRef-Google-Chrome
+  url: https://www.google.com/chrome/terms/
+distribution: external_repo
+formats:
+  - rpm
+architectures:
+  - x86_64
+check_interval: 6h
+version_scheme: auto
+allow_domains:
+  - dl.google.com
+sources:
+  - name: google-rpm
+    kind: rpm_repo
+    base_url: https://dl.google.com/linux/chrome/rpm/stable/x86_64
+    mode: repomd
+    package: google-chrome-stable
+    match:
+      formats:
+        - rpm
+      architectures:
+        - x86_64
+release:
+  review_domain_change: false
+maintainer: linuxhub-maintainers

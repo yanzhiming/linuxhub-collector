@@ -1,0 +1,43 @@
+schema_version: 1
+id: veracrypt
+name: VeraCrypt
+name_en: VeraCrypt
+website: https://www.veracrypt.fr/
+category: security
+developer:
+  name: IDRIX
+  url: https://www.idrix.fr/
+license:
+  type: open_source
+  spdx: Apache-2.0
+  url: https://www.apache.org/licenses/LICENSE-2.0
+# Apache-2.0 permits redistribution of unmodified upstream binaries.
+distribution: mirror
+redistribution:
+  allowed: true
+  basis: "Apache License 2.0 permits redistribution of unmodified binaries."
+  evidence_url: https://github.com/veracrypt/VeraCrypt/blob/master/License.txt
+  reviewed_by: linuxhub-maintainers
+  reviewed_at: 2025-01-15
+formats:
+  - deb
+architectures:
+  - x86_64
+check_interval: 12h
+version_scheme: auto
+sources:
+  - name: github
+    kind: github_release
+    priority: 10
+    repo: veracrypt/VeraCrypt
+    tag_strip_prefix: VeraCrypt_
+    match:
+      filename: '(?i)Debian-12-amd64\.deb$'
+      exclude_filename: '(?i)(i386|console|arm64)'
+release:
+  allow_prerelease: false
+  normalize: '([0-9]+(?:\.[0-9]+)+)'
+maintainer: linuxhub-maintainers
+notes: >-
+  Verified against public GitHub release assets. Re-check asset naming before
+  enabling the database row for the first time.

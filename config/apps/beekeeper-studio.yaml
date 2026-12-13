@@ -1,0 +1,59 @@
+schema_version: 1
+id: beekeeper-studio
+name: Beekeeper Studio
+name_en: Beekeeper Studio
+website: https://www.beekeeperstudio.io/
+category: development
+developer:
+  name: Beekeeper Studio
+  url: https://www.beekeeperstudio.io/
+license:
+  type: open_source
+  spdx: GPL-3.0-only
+  url: https://github.com/beekeeper-studio/beekeeper-studio/blob/master/LICENSE.md
+# GPL-3.0 permits redistribution; upstream publishes the corresponding sources.
+distribution: mirror
+redistribution:
+  allowed: true
+  basis: "GPL-3.0 permits redistribution of unmodified binaries; sources ship with the release."
+  evidence_url: https://github.com/beekeeper-studio/beekeeper-studio/blob/master/LICENSE.md
+  reviewed_by: linuxhub-maintainers
+  reviewed_at: 2025-02-01
+formats:
+  - deb
+  - rpm
+architectures:
+  - x86_64
+check_interval: 12h
+version_scheme: auto
+allow_domains:
+  - github.com
+  - objects.githubusercontent.com
+  - release-assets.githubusercontent.com
+sources:
+  - name: electron-deb
+    kind: electron
+    priority: 10
+    channel_url: https://github.com/beekeeper-studio/beekeeper-studio/releases/latest/download/latest-linux.yml
+    format: deb
+    default_arch: x86_64
+    match:
+      filename: '(?i)\.deb$'
+      formats:
+        - deb
+  - name: electron-rpm
+    kind: electron
+    priority: 20
+    channel_url: https://github.com/beekeeper-studio/beekeeper-studio/releases/latest/download/latest-linux.yml
+    format: rpm
+    default_arch: x86_64
+    match:
+      filename: '(?i)\.rpm$'
+      formats:
+        - rpm
+release:
+  review_domain_change: false
+maintainer: linuxhub-maintainers
+notes: >-
+  Electron auto-update metadata (latest-linux.yml). The feed lists AppImage,
+  DEB, RPM and pacman files; format-specific sources select the right ones.

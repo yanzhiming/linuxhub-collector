@@ -1,0 +1,47 @@
+schema_version: 1
+id: wps-office
+name: WPS Office
+name_en: WPS Office for Linux
+website: https://linux.wps.cn/
+category: office
+developer:
+  name: Kingsoft
+  url: https://www.wps.cn/
+license:
+  type: proprietary
+  spdx: LicenseRef-WPS-EULA
+  url: https://www.wps.cn/privacy/agreement/
+distribution: upstream
+formats:
+  - deb
+  - rpm
+architectures:
+  - x86_64
+  - aarch64
+check_interval: 12h
+version_scheme: auto
+allow_domains:
+  - linux.wps.cn
+  - wps.cn
+  - '*.wps.cn'
+sources:
+  - name: official-page
+    kind: html
+    page_url: https://linux.wps.cn/
+    selectors:
+      item: "a[href$='.deb'], a[href$='.rpm']"
+      link: null
+      version_regex: '([0-9]+(?:\.[0-9]+)+)'
+      row_filter: '\.(deb|rpm)$'
+    default_arch: x86_64
+    match:
+      filename: '(?i)\.(deb|rpm)$'
+    allow_domains:
+      - linux.wps.cn
+      - '*.wps.cn'
+release:
+  review_domain_change: true
+maintainer: linuxhub-maintainers
+notes: >-
+  The download page is occasionally restructured. If discovery returns no
+  candidates, inspect the page and update the selectors (no Python change needed).

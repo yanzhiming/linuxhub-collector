@@ -1,0 +1,36 @@
+schema_version: 1
+id: obsidian
+name: Obsidian
+name_en: Obsidian
+website: https://obsidian.md/
+category: productivity
+developer:
+  name: Dynalist Inc.
+  url: https://obsidian.md/about
+license:
+  type: proprietary
+  spdx: LicenseRef-Obsidian-EULA
+  url: https://obsidian.md/eula
+# Proprietary application: LinuxHub links to the official release, no mirroring.
+distribution: upstream
+formats:
+  - deb
+  - rpm
+architectures:
+  - x86_64
+  - aarch64
+check_interval: 6h
+version_scheme: auto
+sources:
+  - name: github
+    kind: github_release
+    repo: obsidianmd/obsidian-releases
+    match:
+      filename: '(?i)\.(deb|rpm)$'
+release:
+  normalize: '([0-9]+(?:\.[0-9]+)+)'
+  review_domain_change: false
+maintainer: linuxhub-maintainers
+notes: >-
+  GitHub release assets are served from several rotating CDN hosts, so domain
+  change review is disabled for this app.

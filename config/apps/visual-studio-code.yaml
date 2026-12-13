@@ -1,0 +1,58 @@
+schema_version: 1
+id: visual-studio-code
+name: Visual Studio Code
+name_en: Visual Studio Code
+website: https://code.visualstudio.com/
+category: development
+developer:
+  name: Microsoft
+  url: https://www.microsoft.com/
+license:
+  type: proprietary
+  spdx: LicenseRef-Microsoft-VSCode
+  url: https://code.visualstudio.com/license
+distribution: upstream
+formats:
+  - deb
+  - rpm
+architectures:
+  - x86_64
+check_interval: 3h
+version_scheme: auto
+allow_domains:
+  - update.code.visualstudio.com
+  - code.visualstudio.com
+  - vscode.download.prss.microsoft.com
+  - '*.download.prss.microsoft.com'
+sources:
+  - name: update-api-deb
+    kind: json_api
+    priority: 10
+    url: https://update.code.visualstudio.com/api/update/linux-deb-x64/stable/latest
+    single: true
+    default_format: deb
+    default_arch: x86_64
+    mapping:
+      version: productVersion
+      url: url
+      sha256: sha256hash
+    match:
+      formats:
+        - deb
+  - name: update-api-rpm
+    kind: json_api
+    priority: 20
+    url: https://update.code.visualstudio.com/api/update/linux-rpm-x64/stable/latest
+    single: true
+    default_format: rpm
+    default_arch: x86_64
+    mapping:
+      version: productVersion
+      url: url
+      sha256: sha256hash
+    match:
+      formats:
+        - rpm
+release:
+  review_domain_change: false
+maintainer: linuxhub-maintainers

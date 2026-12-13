@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "linuxhub-collector"
+version = "0.1.0"
+description = "LinuxHub Linux desktop software collection pipeline (DEB/RPM)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+authors = [{ name = "LinuxHub" }]
+dependencies = [
+    "beautifulsoup4>=4.12.3,<5",
+    "cos-python-sdk-v5>=1.9.35,<2",
+    "defusedxml>=0.7.1,<1",
+    "httpx>=0.28.1,<0.29",
+    "jmespath>=1.0.1,<2",
+    "lxml>=5.3.0,<7",
+    "nvchecker>=2.12,<3",
+    "playwright>=1.49,<2",
+    "pydantic>=2.10,<3",
+    "PyMySQL[rsa]>=1.1.1,<2",
+    "PyYAML>=6.0.2,<7",
+    "SQLAlchemy>=2.0.36,<3",
+    "typer>=0.15.1,<1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4,<9",
+    "pytest-asyncio>=0.25,<1",
+]
+
+[project.scripts]
+linuxhub-collector = "collector.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/collector"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+markers = [
+    "mysql: requires a reachable MySQL 8.0 instance (LINUXHUB_TEST_MYSQL_DSN)",
+    "cos: requires real Tencent Cloud COS credentials",
+    "tooling: requires dpkg-deb / rpm binaries",
+]
+filterwarnings = [
+    "error::DeprecationWarning:collector.*",
+]

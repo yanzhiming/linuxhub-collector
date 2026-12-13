@@ -1,0 +1,74 @@
+# Tencent Cloud CODING continuous integration example.
+# Adapt repository/credentials identifiers to your project; secrets must be
+# stored in the platform's secret store and injected as environment variables.
+#
+# The collector is a one-shot job: every execution builds an image, runs one
+# command and exits. No long-running service is deployed.
+version: 2.0
+
+name: linuxhub-collector
+
+pipeline:
+  collect-due:
+    # Tencent Cloud CODING cron syntax: second minute hour day month weekday
+    triggers:
+      - type: cron
+        rule: "0 30 2 * * *"
+      - type: manual
+        name: manual-collect-due
+    stages:
+      - name: build
+        jobs:
+          - job: build-image
+            steps:
+              - name: checkout
+                uses: checkout
+              - name: docker-build
+                run: |
+                  docker build \
+                    --build-arg CLAMAV_DB="${CLAMAV_DB:-update}" \
+                    --build-arg INSTALL_PLAYWRIGHT="${INSTALL_PLAYWRIGHT:-0}" \
+                    -t linuxhub-collector:${CI_BUILD_NUMBER} .
+
+      - name: collect
+        jobs:
+          - job: collect-due
+            env:
+              LINUXHUB_ENV: production
+              LINUXHUB_LOG_FORMAT: json
+              LINUXHUB_MYSQL_HOST: ${MYSQL_HOST}
+              LINUXHUB_MYSQL_PORT: ${MYSQL_PORT}
+              LINUXHUB_MYSQL_USER: ${MYSQL_USER}
+              LINUXHUB_MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+              LINUXHUB_MYSQL_DATABASE: ${MYSQL_DATABASE}
+              LINUXHUB_MYSQL_SSL_CA: /run/secrets/tencentdb-ca.pem
+              LINUXHUB_COS_SECRET_ID: ${COS_SECRET_ID}
+              LINUXHUB_COS_SECRET_KEY: ${COS_SECRET_KEY}
+              LINUXHUB_COS_BUCKET: ${COS_BUCKET}
+              LINUXHUB_COS_REGION: ${COS_REGION}
+              LINUXHUB_GITHUB_TOKEN: ${GITHUB_TOKEN}
+            steps:
+              - name: validate
+                run: docker run --rm linuxhub-collector:${CI_BUILD_NUMBER} validate
+              - name: collect
+                run: |
+                  docker run --rm \
+                    -e LINUXHUB_ENV -e LINUXHUB_LOG_FORMAT \
+                    -e LINUXHUB_MYSQL_HOST -e LINUXHUB_MYSQL_PORT \
+                    -e LINUXHUB_MYSQL_USER -e LINUXHUB_MYSQL_PASSWORD \
+                    -e LINUXHUB_MYSQL_DATABASE -e LINUXHUB_MYSQL_SSL_CA \
+                    -e LINUXHUB_COS_SECRET_ID -e LINUXHUB_COS_SECRET_KEY \
+                    -e LINUXHUB_COS_BUCKET -e LINUXHUB_COS_REGION \
+                    -e LINUXHUB_GITHUB_TOKEN \
+                    -v /etc/linuxhub/tencentdb-ca.pem:/run/secrets/tencentdb-ca.pem:ro \
+                    linuxhub-collector:${CI_BUILD_NUMBER} collect --due
+              - name: cleanup-orphans
+                run: |
+                  docker run --rm \
+                    -e LINUXHUB_ENV -e LINUXHUB_MYSQL_HOST -e LINUXHUB_MYSQL_PORT \
+                    -e LINUXHUB_MYSQL_USER -e LINUXHUB_MYSQL_PASSWORD \
+                    -e LINUXHUB_MYSQL_DATABASE -e LINUXHUB_MYSQL_SSL_CA \
+                    -e LINUXHUB_COS_SECRET_ID -e LINUXHUB_COS_SECRET_KEY \
+                    -e LINUXHUB_COS_BUCKET -e LINUXHUB_COS_REGION \
+                    -v /etc/linuxhub/tencentdb-ca.pem:/run/secrets/tencentdb-ca.pem:ro \
+                    linuxhub-collector:${CI_BUILD_NUMBER} cleanup
